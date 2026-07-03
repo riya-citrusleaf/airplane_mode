@@ -144,6 +144,11 @@ app_license = "mit"
 # 		"on_trash": "method"
 # 	}
 # }
+doc_events = {
+    "Airplane Ticket": {
+        "on_submit": "airplane_mode.airplane_mode.doctype.airplane_ticket.airplane_ticket.on_submit"
+    }
+}
 
 # Scheduled Tasks
 # ---------------
