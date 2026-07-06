@@ -1,0 +1,19 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<h1>{{ title }}</h1>
+<p>
+{{ doc.source_airport_code }}
+-->
+{{ doc.destination_airport_code }}
+</p>
+<p>{{doc.source_airport}}--> {{doc.destination_airport}}</p>
+<p>
+{{ frappe.utils.format_date(doc.date_of_departure,"d MMMM, YYYY") }} | {{ doc.time_of_departure }}
+</p>
+
+
+<p>Duration : {{ frappe.utils.format_duration(doc.duration) }}</p>
+{% endblock %}
+
+<!-- this is a sample default web page template -->

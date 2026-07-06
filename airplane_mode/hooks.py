@@ -44,6 +44,10 @@ app_license = "mit"
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+    "Airline": "public/js/airline.js",
+    "Airplane Flight": "public/js/airplane_flight.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -149,6 +153,7 @@ doc_events = {
         "on_submit": "airplane_mode.airplane_mode.doctype.airplane_ticket.airplane_ticket.on_submit"
     }
 }
+
 
 # Scheduled Tasks
 # ---------------

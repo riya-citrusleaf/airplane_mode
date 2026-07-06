@@ -1,0 +1,33 @@
+<div>
+	<a href="{{ doc.route }}">{{ doc.title or doc.name }}</a>
+
+<!-- this is a sample default list template -->
+<div>
+
+<h3>
+{{ frappe.db.get_value("Airplane", doc.airplane, "airline") }}
+</h3>
+<p>{{doc.source_airport}}--> {{doc.destination_airport}}</p>
+<p>
+{{ doc.source_airport_code }}
+-->
+{{ doc.destination_airport_code }}
+</p>
+
+<p>
+{{ frappe.utils.format_date(doc.date_of_departure,"d MMMM, YYYY") }} | {{ doc.time_of_departure }}
+</p>
+
+
+<p>Duration : {{ frappe.utils.format_duration(doc.duration) }}</p>
+
+<a href="{{ doc.route }}">
+View Flight
+</a>
+
+</div>
+<hr>
+<a href="/book-flight-ticket-web-form?flight={{ doc.name }}">
+    Book Flight
+</a>
+</div>

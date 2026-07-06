@@ -22,7 +22,8 @@
   "section_break_ftln",
   "flight_price",
   "total_amount",
-  "amended_from"
+  "amended_from",
+  "seat"
  ],
  "fields": [
   {
@@ -34,18 +35,20 @@
    "reqd": 1
   },
   {
+   "fetch_from": "flight.destination_airport",
    "fieldname": "destination_airport",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Destination Airport",
-   "options": "Airplane Flight",
+   "options": "Airport",
    "reqd": 1
   },
   {
+   "fetch_from": "flight.source_airport",
    "fieldname": "source_airport",
    "fieldtype": "Link",
    "label": "Source Airport",
-   "options": "Airplane Flight",
+   "options": "Airport",
    "reqd": 1
   },
   {
@@ -89,10 +92,12 @@
    "reqd": 1
   },
   {
+   "default": "Booked",
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Booked\nChecked-IN\nBoarded"
+   "options": "Booked\nChecked-IN\nBoarded",
+   "reqd": 1
   },
   {
    "fieldname": "section_break_wypz",
@@ -113,6 +118,7 @@
    "fieldtype": "Section Break"
   },
   {
+   "fetch_from": "flight.flight_price",
    "fieldname": "flight_price",
    "fieldtype": "Currency",
    "label": "Flight Price",
@@ -132,6 +138,11 @@
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
+  },
+  {
+   "fieldname": "seat",
+   "fieldtype": "Read Only",
+   "label": "Seat"
   }
  ],
  "grid_page_length": 50,
@@ -143,7 +154,7 @@
    "link_fieldname": "airplane"
   }
  ],
- "modified": "2026-07-03 17:36:26.120477",
+ "modified": "2026-07-06 15:50:07.461970",
  "modified_by": "Administrator",
  "module": "airplane_mode",
  "name": "Airplane Ticket",
