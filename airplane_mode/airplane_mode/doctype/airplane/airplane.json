@@ -8,7 +8,8 @@
  "field_order": [
   "model",
   "capacity",
-  "airline"
+  "airline",
+  "initial_audit_completed"
  ],
  "fields": [
   {
@@ -32,12 +33,18 @@
    "label": "Airline",
    "options": "Airline",
    "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "initial_audit_completed",
+   "fieldtype": "Check",
+   "label": " Initial Audit Completed "
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-07-02 16:36:19.623292",
+ "modified": "2026-07-08 11:59:29.653832",
  "modified_by": "Administrator",
  "module": "airplane_mode",
  "name": "Airplane",

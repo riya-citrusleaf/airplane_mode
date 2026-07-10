@@ -1,4 +1,5 @@
 import frappe
+from frappe.utils import flt
 
 
 def execute(filters=None):
@@ -27,17 +28,14 @@ def get_columns():
         },
     ]
 
-
 def get_data():
     data = []
 
-    # Get all airlines (including those with no revenue)
-    airlines = frappe.get_all("Airline", fields=["name"])
+    airlines = frappe.get_all("Airline", fields=["name"], order_by="name")
 
     for airline in airlines:
         revenue = 0
 
-        # Get airplanes belonging to this airline
         airplanes = frappe.get_all(
             "Airplane",
             filters={"airline": airline.name},
@@ -45,26 +43,19 @@ def get_data():
         )
 
         for airplane in airplanes:
-            # Get flights for this airplane
-            flights = frappe.get_all(
-                "Airplane Flight",
-                filters={"airplane": airplane.name},
-                fields=["name"]
+
+            tickets = frappe.get_all(
+                "Airplane Ticket",
+                filters={
+                    "flight": airplane.name,
+                    "docstatus": 1
+                },
+                fields=["total_amount"]
             )
 
-            for flight in flights:
-                # Get submitted tickets for this flight
-                tickets = frappe.get_all(
-                    "Airplane Ticket",
-                    filters={
-                        "flight": flight.name,
-                        "docstatus": 1
-                    },
-                    fields=["total_amount"]
-                )
-
-                revenue += sum(ticket.total_amount for ticket in tickets)
-                frappe.logger().info(f"Airline: {airline.name}, Airplane: {airplane.name}, Flight: {flight.name}, Revenue: {revenue}")
+            revenue += sum(
+                flt(ticket.total_amount) for ticket in tickets
+            )
 
         data.append({
             "airline": airline.name,
@@ -73,29 +64,33 @@ def get_data():
 
     return data
 
-
 def get_chart(data):
+    chart_rows = [row for row in data if flt(row.get("revenue") or 0) > 0]
+    if not chart_rows:
+        chart_rows = data
+
     return {
         "data": {
-            "labels": [d["airline"] for d in data],
+            "labels": [row["airline"] for row in chart_rows],
             "datasets": [
                 {
-                    "values": [d["revenue"] for d in data]
+                    "name": "Revenue",
+                    "values": [flt(row.get("revenue") or 0) for row in chart_rows],
                 }
-            ]
+            ],
         },
-        "type": "donut"
+        "type": "donut",
     }
 
 
 def get_report_summary(data):
-    total_revenue = sum(d["revenue"] for d in data)
+    total_revenue = sum(flt(d.get("revenue") or 0) for d in data)
 
     return [
         {
             "label": "Total Revenue",
             "value": total_revenue,
             "indicator": "Green",
-            "datatype": "Currency"
+            "datatype": "Currency",
         }
     ]
